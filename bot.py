@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from telegram import BotCommand
+from telegram import BotCommand, Update
 from telegram.ext import Application
 from config import BOT_TOKEN
 from db import init_db, close_db
@@ -62,7 +62,7 @@ def main():
            .post_shutdown(post_shutdown).build())
     register_all_handlers(app)
     app.add_error_handler(error_handler)
-    app.run_polling()
+    app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
 if __name__ == "__main__":
