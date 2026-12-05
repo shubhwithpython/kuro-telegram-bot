@@ -27,9 +27,12 @@ async def inline_whisper(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.answer([], cache_time=1, is_personal=True)
         return
 
-    if query.chat_type not in (ChatType.GROUP, ChatType.SUPERGROUP):
-        await query.answer([], cache_time=1, is_personal=True)
-        return
+    if query.chat_type is not None and query.chat_type not in (
+    ChatType.GROUP,
+    ChatType.SUPERGROUP,
+):
+    await query.answer([], cache_time=1, is_personal=True)
+    return
 
     username = parts[0][1:].strip()
     secret_text = parts[1].strip()
